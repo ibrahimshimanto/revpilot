@@ -1,6 +1,6 @@
 ;(function(){const STATUSES = ['Not Started', 'In Progress', 'Awaiting Client Approval', 'On Hold', 'Completed — Payment Pending', 'Closed — Fully Paid', 'Cancelled'];
 const CURRENCIES = ['USD', 'BDT', 'EUR', 'GBP', 'AED', 'SAR', 'CAD', 'AUD', 'SGD', 'INR', 'PKR', 'JPY', 'CNY', 'CHF', 'NZD', 'QAR', 'KWD', 'BHD'];
-const PMS = ['Ibrahim Ullah', 'Tasnia Latif', 'Sirajum Munira', 'Istiak Remon'];
+const PMS = ['Tasnia Latif', 'Sirajum Munira', 'Istiak Remon'];
 const SOURCES = ['Inbound', 'Outbound', 'Partnership', 'Upsell', 'PM Upsell', 'Dribbble', 'National', 'Upwork', 'Behance'];
 const PLATFORMS = ['Website', 'Mobile App', 'Web App', 'SaaS Product', 'Dashboard', 'E-commerce', 'Enterprise Portal', 'Other'];
 const SCOPES = ['UX Research', 'UI/UX Design', 'Development', 'Branding', 'Animation', 'Copywriting', 'DevOps', 'SEO', 'Maintenance'];
@@ -200,9 +200,9 @@ function validate(p, all = []) {
 }
 function transitionError(old, p) { const terminal = ['Completed — Payment Pending', 'Closed — Fully Paid', 'Cancelled']; if (terminal.includes(old.status) && old.status !== p.status && !(old.status === 'Completed — Payment Pending' && p.status === 'Closed — Fully Paid'))
     return 'Only on-hold projects can be resumed. Use a linked upsell for additional work.'; return ''; }
-function sampleProjects() { const t = today(); return [['Meridian Banking', 'MB', 'In Progress', 'Ibrahim Ullah', 42000, 14000], ['Forma Studio', 'FS', 'Awaiting Client Approval', 'Tasnia Latif', 18500, 5500], ['Northstar Commerce', 'NC', 'In Progress', 'Ibrahim Ullah', 28000, 8400], ['Atlas Ventures', 'AV', 'On Hold', 'Sirajum Munira', 12000, 3600], ['Orbit Analytics', 'OA', 'Completed — Payment Pending', 'Ibrahim Ullah', 24000, 12000], ['Sonder Hospitality', 'SH', 'Not Started', 'Istiak Remon', 9500, 0]].map((r, i) => { const p = blank(); p.id = 'sample-' + i; p.code = 'P-' + String(i + 1).padStart(3, '0'); p.name = String(r[0]); p.company = p.name; p.client = 'Client contact'; p.source = i === 2 ? 'Partnership' : 'Inbound'; p.platforms = [i === 2 ? 'E-commerce' : i === 4 ? 'Dashboard' : 'Website']; p.scopes = ['UI/UX Design', 'Development']; p.pm = String(r[3]); p.lead = PEOPLE[i % PEOPLE.length]; p.kam = KAMS[i % KAMS.length]; p.start = addDays(t, -28); p.end = addDays(t, i === 2 ? -3 : 21 + i * 5); p.value = String(r[4]); p.upfront = String(r[5]); p.status = String(r[2]); p.estimate = '320'; p.sample = true; const count = i === 0 ? 15 : i === 1 ? 15 : i === 2 ? 10 : 15; for (let k = 0; k < count; k++) {
+function sampleProjects() { const t = today(); return [['Meridian Banking', 'MB', 'In Progress', 'Istiak Remon', 42000, 14000], ['Forma Studio', 'FS', 'Awaiting Client Approval', 'Tasnia Latif', 18500, 5500], ['Northstar Commerce', 'NC', 'In Progress', 'Sirajum Munira', 28000, 8400], ['Atlas Ventures', 'AV', 'On Hold', 'Sirajum Munira', 12000, 3600], ['Orbit Analytics', 'OA', 'Completed — Payment Pending', 'Tasnia Latif', 24000, 12000], ['Sonder Hospitality', 'SH', 'Not Started', 'Istiak Remon', 9500, 0]].map((r, i) => { const p = blank(); p.id = 'sample-' + i; p.code = 'P-' + String(i + 1).padStart(3, '0'); p.name = String(r[0]); p.company = p.name; p.client = 'Client contact'; p.source = i === 2 ? 'Partnership' : 'Inbound'; p.platforms = [i === 2 ? 'E-commerce' : i === 4 ? 'Dashboard' : 'Website']; p.scopes = ['UI/UX Design', 'Development']; p.pm = String(r[3]); p.lead = PEOPLE[i % PEOPLE.length]; p.kam = KAMS[i % KAMS.length]; p.start = addDays(t, -28); p.end = addDays(t, i === 2 ? -3 : 21 + i * 5); p.value = String(r[4]); p.upfront = String(r[5]); p.status = String(r[2]); p.estimate = '320'; p.sample = true; const count = i === 0 ? 15 : i === 1 ? 15 : i === 2 ? 10 : 15; for (let k = 0; k < count; k++) {
     const g = k < 6 ? 0 : k < 9 ? 1 : 2, j = k < 6 ? k : k < 9 ? k - 6 : k - 9;
-    p.checks[`${g}-${j}`] = { done: true, note: 'Sample checklist record', by: 'Ibrahim Ullah', at: t };
+    p.checks[`${g}-${j}`] = { done: true, note: 'Sample checklist record', by: 'RevPilot', at: t };
 } ; p.milestones = [{ id: crypto.randomUUID(), title: i === 1 ? 'Design system & core screens' : 'Design handoff', amount: (Number(r[4]) - Number(r[5])) / 2, due: addDays(t, i === 1 ? -2 : 7), delivery: i === 1 ? 'Awaiting Client Approval' : i === 4 ? 'Approved' : 'In Progress', invoice: 'Will Send', approval: i === 4 ? 'Sample approval reference' : '', paidDate: '', quality: true, submitted: i === 1 ? addDays(t, -4) : '' }]; if (i === 3) {
     p.holdReason = 'Awaiting client content and stakeholder availability';
     p.reviewDate = t;
@@ -251,6 +251,7 @@ function sopReadiness(p) { const stage = p.completed ? 'Closure' : 'Onboarding';
    const { data, error } = await sb.rpc('ensure_member');
    if (error) throw error;
    memberCache = data;
+   window.__rpMember = data;
    return data;
  }
 
@@ -270,6 +271,7 @@ function sopReadiness(p) { const stage = p.completed ? 'Closure' : 'Onboarding';
      const { data, error } = await sb.rpc('accept_invite', { invite_token: String(token || '') });
      if (error) return fail(error, 'Could not accept the invitation.');
      memberCache = data;
+     window.__rpMember = data;
      return json({ member: data });
    }
    const member = await me();
