@@ -1,9 +1,9 @@
 ;(function(){const STATUSES = ['Not Started', 'In Progress', 'Awaiting Client Approval', 'On Hold', 'Completed — Payment Pending', 'Closed — Fully Paid', 'Cancelled'];
 const CURRENCIES = ['USD', 'BDT', 'EUR', 'GBP', 'AED', 'SAR', 'CAD', 'AUD', 'SGD', 'INR', 'PKR', 'JPY', 'CNY', 'CHF', 'NZD', 'QAR', 'KWD', 'BHD'];
-const PMS = ['Tasnia Latif', 'Sirajum Munira', 'Istiak Remon'];
+const PMS = ['Ibrahim Ullah', 'Tasnia Latif', 'Sirajum Munira', 'Istiak Remon'];
 const SOURCES = ['Inbound', 'Outbound', 'Partnership', 'Upsell', 'PM Upsell', 'Dribbble', 'National', 'Upwork', 'Behance'];
 const PLATFORMS = ['Website', 'Mobile App', 'Web App', 'SaaS Product', 'Dashboard', 'E-commerce', 'Enterprise Portal', 'Other'];
-const SCOPES = ['UX Research', 'UI/UX Design', 'Development', 'Branding', 'Animation', 'Copywriting', 'DevOps', 'SEO', 'Maintenance'];
+const SCOPES = ['Design', 'UI/UX', 'Development', 'Branding', 'Animation', 'Website', 'UX Research', 'Copywriting', 'DevOps', 'SEO', 'Maintenance', 'Other'];
 const PEOPLE = ['Asib Uz Zaman', 'Md. Shamsul Alam', 'Md. Arfan Uddin', 'Md. Bassam Abdullah', 'Aslam Uddin', 'Maksuder Rahman', 'Sujan Saha'];
 const KAMS = ['Atique Faisal', 'Fahim Ahmed Chowdhury', 'Mehedi Hasan Ifti', 'Noushin Mahjabin'];
 const SOP = [
