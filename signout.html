@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Signing out · RevPilot</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:15px system-ui,sans-serif;color:#6b6e64;background:#f8f9f6}@media(prefers-color-scheme:dark){body{background:#111317;color:#9a9e95}}</style>
+</head>
+<body>
+<p>Signing out…</p>
+<script src="/vendor/supabase.js"></script>
+<script src="/config.js"></script>
+<script>
+(async function () {
+  const cfg = window.REVPILOT_CONFIG;
+  const sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: true, detectSessionInUrl: false } });
+  try { await sb.auth.signOut(); } catch (e) {}
+  location.replace('/signin');
+})();
+</script>
+</body>
+</html>
