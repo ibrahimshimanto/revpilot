@@ -1,6 +1,6 @@
 ;(function(){const STATUSES = ['Not Started', 'In Progress', 'Awaiting Client Approval', 'On Hold', 'Completed — Payment Pending', 'Closed — Fully Paid', 'Cancelled'];
 const CURRENCIES = ['USD', 'BDT', 'EUR', 'GBP', 'AED', 'SAR', 'CAD', 'AUD', 'SGD', 'INR', 'PKR', 'JPY', 'CNY', 'CHF', 'NZD', 'QAR', 'KWD', 'BHD'];
-const PMS = ['Ibrahim Ullah', 'Tasnia Latif', 'Sirajum Munira', 'Istiak Remon'];
+const PMS = ['Ibrahim Khalil', 'Tasnia Latif', 'Sirajum Munira', 'Istiak Remon'];
 const SOURCES = ['Inbound', 'Outbound', 'Partnership', 'Upsell', 'PM Upsell', 'Dribbble', 'National', 'Upwork', 'Behance'];
 const PLATFORMS = ['Website', 'Mobile App', 'Web App', 'SaaS Product', 'Dashboard', 'E-commerce', 'Enterprise Portal', 'Other'];
 const SCOPES = ['Design', 'UI/UX', 'Development', 'Branding', 'Animation', 'Website', 'UX Research', 'Copywriting', 'DevOps', 'SEO', 'Maintenance', 'Other'];
