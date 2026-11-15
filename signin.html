@@ -66,7 +66,7 @@
     </label>
     <button class="primary" id="submit" type="submit">Sign in</button>
   </form>
-  <footer>Access is by invitation. New teammates: open your invitation link, then create an account with the invited email.</footer>
+  <footer>Access is by invitation. New teammates: open your invitation link to join.</footer>
 </main>
 <script src="/vendor/supabase.js"></script>
 <script src="/config.js"></script>
@@ -98,6 +98,35 @@
   $('tab-signup').onclick = () => setMode('signup');
   setMode(mode);
 
+  // ---- Join straight from an invitation link (no confirmation email needed) ----
+  const joinToken = (returnTo.match(/#join\/([a-f0-9]{48})/) || [])[1];
+  const FN = cfg.url + '/functions/v1/join-invite';
+  const callFn = (payload) => fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: cfg.key }, body: JSON.stringify(payload) })
+    .then(async (r) => ({ ok: r.ok, ...(await r.json().catch(() => ({}))) }));
+  let joining = false;
+  if (joinToken) {
+    $('form').hidden = true;
+    callFn({ action: 'lookup', token: joinToken }).then((r) => {
+      $('form').hidden = false;
+      if (!r.ok || r.error) { show(r.error || 'This invitation link is not valid.'); return; }
+      $('email').value = r.email; $('email').readOnly = true;
+      if (r.status === 'Pending' && r.account !== 'active') {
+        joining = true;
+        document.querySelector('.tabs').hidden = true;
+        setMode('signup');
+        $('title').textContent = 'Join RevPilot';
+        $('subtitle').textContent = 'You have been invited as ' + r.email + '. Confirm your name and choose a password.';
+        $('submit').textContent = 'Join RevPilot';
+        if (/\s/.test(r.name || '')) $('name').value = r.name;
+        $('pw-hint').hidden = false;
+      } else {
+        setMode('signin');
+        show('You already have an account. Sign in with your password to continue.', 'ok');
+        $('email').value = r.email;
+      }
+    }).catch(() => { $('form').hidden = false; });
+  }
+
   sb.auth.getSession().then(({ data }) => {
     if (data.session && params.get('confirmed') === '1') { location.replace(returnTo); return; }
     if (data.session) { $('current').hidden = false; $('current-email').textContent = data.session.user.email; }
@@ -115,7 +144,12 @@
     if (mode === 'signup' && name.length < 2) return show('Enter your full name.');
     $('submit').disabled = true;
     try {
-      if (mode === 'signup') {
+      if (joining) {
+        const r = await callFn({ action: 'join', token: joinToken, password, full_name: name });
+        if (!r.ok || r.error) throw new Error(r.error || 'Could not join. Please try again.');
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      } else if (mode === 'signup') {
         const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name }, emailRedirectTo: location.origin + '/signin?confirmed=1&return_to=' + encodeURIComponent(returnTo) } });
         if (error) throw error;
         if (!data.session) { show('Account created. Check your inbox to confirm your email, then sign in.', 'ok'); setMode('signin'); return; }
