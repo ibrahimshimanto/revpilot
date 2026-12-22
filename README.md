@@ -1,34 +1,41 @@
-# RevPilot
+# RevPilot 2.0
 
-Internal project-delivery and operations platform for the studio (Team Navigators SOP).
+The new RevPilot app, built from the Figma file "RevPilot 2.0". It is separate from the live app
+(`revpilot-sand.vercel.app`), which keeps running unchanged.
 
-## Architecture
+## Run it
 
-- `index.html`: bundled Projects-module frontend (React build, archived 25 Oct 2026). Unchanged
-  except that its offline shim was replaced by `revpilot-api.js`.
-- `revpilot-api.js`: intercepts the app's `/api/*` calls and serves them from Supabase
-  (projects, velocity, workspace members, invitations, document storage). Client-side validation
-  rules are kept from the original build; permissions, versioning, status transitions, code
-  numbering and file verification are enforced server-side in Postgres functions.
-- `signin.html` / `signout.html`: Supabase email + password auth. `/signin-with-chatgpt` and
-  `/signout-with-chatgpt` (links inside the bundle) are rewritten to these pages in `vercel.json`.
-- `config.js`: Supabase URL and **publishable** key only. Never commit secret/service-role keys.
-- `vendor/supabase.js`: supabase-js 2.119.0 UMD build (vendored, no CDN dependency).
+    npm install
+    npm run dev      # opens on http://localhost:5173
+    npm test         # health, money and data rules
+    npm run build
 
-## Supabase (project `ogzzpudxxmsnelzqzsga`)
+## Two ways to run
 
-Tables: `members`, `invites`, `projects` (JSON document + pm/version columns), `velocity`,
-`project_files`, `app_settings`. Private Storage bucket `project-files` (10 MB limit, path
-`<projectId>/<fileId>`). RLS: Super admins see everything; Admins see projects and velocity for
-their own PM assignment. Writes go through RPCs: `ensure_member`, `save_project`, `create_invite`,
-`revoke_invite`, `accept_invite`, `mark_onboarded`.
+Copy `.env.example` to `.env` to choose.
 
-## Access
+- `VITE_DATA=demo` (default): fictional sample data, saved only in your browser. Switch person at the bottom of the menu.
+- `VITE_DATA=live`: sign in with a RevPilot account and see the real projects. **Read-only**: nothing is written.
 
-- Workspace owner (first Super admin) is bootstrapped on first sign-in from `app_settings.owner_email`.
-- Everyone else joins via an invitation link created in Profile & settings, then creates an account
-  with the invited email. A member's PM assignment is the full name they register with.
+## Where things are
 
-## Deploy
+- `src/lib/health.ts`: the rules for On track, At risk and Off track. Nothing else decides health, and AI never does.
+- `src/lib/lists.ts`: the one list of what needs a person. Home uses it; the bell and morning email will too.
+- `src/data/live.ts`: reads projects saved by the current app. It never guesses data that app did not store.
+- `src/styles/tokens.css`: colours with the same names as the Figma variables, light and dark.
 
-Static site on Vercel; no build step.
+## Not built yet
+
+New project, Resources, Financials, Onboarding, notifications, the checklist, documents and saving to the database.
+
+## AI drafts
+
+Drafts of project notes and client emails, through Gemini's free plan. See release 7 in `docs/RELEASE_PLAN.md`.
+
+- `src/lib/ai.ts` swaps client names, contacts, emails and amounts for placeholders before sending, and puts them back after. `src/lib/ai.test.ts` checks that nothing private is sent.
+- `supabase/functions/ai-draft` is the server function. The Gemini key is the Supabase secret `GEMINI_API_KEY`, never in this repo.
+- `supabase/migrations/20261223_ai_drafts.sql` adds AI settings (off by default) and the daily limit.
+- With sample data, set `VITE_AI_URL` and `VITE_AI_KEY` to the test project and sign in under Settings, AI drafts.
+
+What a person may see is currently decided in the browser for sample data. Before real data can be changed here, the
+database must enforce roles and hidden amounts itself.

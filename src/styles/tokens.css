@@ -1,0 +1,28 @@
+/* Same names and values as the "Color", "Space" and "Radius" variables in Figma. */
+:root {
+  --bg-canvas: #f4f5f7; --bg-surface: #ffffff; --bg-subtle: #f7f8fa; --bg-selected: #f0f5fe; --bg-nav-selected: #e6e8ec;
+  --bg-control: #ecedf0; --bg-track: #ccd0d7; --bg-inverse: #18181b;
+  --text-primary: #18181b; --text-secondary: #63636e; --text-placeholder: #71717c; --text-on-accent: #ffffff; --text-inverse: #ffffff;
+  --border-default: #e8e8ec; --border-strong: #8a909a;
+  --accent-default: #1d63d8; --accent-hover: #1753b8; --accent-text: #1d63d8; --accent-avatar: #dce6f8; --accent-avatar-text: #1d4fa8;
+  --status-on-track-text: #18794e; --status-on-track-bg: #eef8f2;
+  --status-attention-text: #8a5a00; --status-attention-bg: #fff6e0; --status-attention-line: #e0a21b;
+  --status-off-track-text: #b93815; --status-off-track-bg: #fef3ef; --status-neutral-bg: #f1f2f5;
+  --ai-default: #6d4ae8; --ai-bg: #f5f2fe;
+  --radius-small: 6px; --radius-medium: 8px; --radius-surface: 12px;
+  --shadow-popover: 0 8px 24px rgb(23 23 28 / 14%);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg-canvas: #0e0f12; --bg-surface: #17181c; --bg-subtle: #1e2025; --bg-selected: #1a2740; --bg-nav-selected: #26282e;
+  --bg-control: #2a2c33; --bg-track: #4d4f59; --bg-inverse: #f2f3f5;
+  --text-primary: #f2f3f5; --text-secondary: #a3a6b0; --text-placeholder: #8e919c; --text-on-accent: #ffffff; --text-inverse: #18181b;
+  --border-default: #2a2c33; --border-strong: #6b707d;
+  --accent-default: #2b6be0; --accent-hover: #245fcb; --accent-text: #7faaf9; --accent-avatar: #223456; --accent-avatar-text: #a9c6fc;
+  --status-on-track-text: #4cc38a; --status-on-track-bg: #14291f;
+  --status-attention-text: #f0b64a; --status-attention-bg: #33270f; --status-attention-line: #e0a21b;
+  --status-off-track-text: #ff8b6b; --status-off-track-bg: #3a1d15; --status-neutral-bg: #26282e;
+  --ai-default: #a892fb; --ai-bg: #251f3d;
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 50%);
+  color-scheme: dark;
+}
