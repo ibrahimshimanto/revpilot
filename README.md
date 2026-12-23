@@ -15,7 +15,8 @@ The new RevPilot app, built from the Figma file "RevPilot 2.0". It is separate f
 Copy `.env.example` to `.env` to choose.
 
 - `VITE_DATA=demo` (default): fictional sample data, saved only in your browser. Switch person at the bottom of the menu.
-- `VITE_DATA=live`: sign in with a RevPilot account and see the real projects. **Read-only**: nothing is written.
+- `VITE_DATA=db`: the new database (the test project for now), with sign-in and every feature. The v2 preview uses this.
+- `VITE_DATA=live`: sign in with a RevPilot account and see the old app's projects. **Read-only**: nothing is written.
 
 ## Where things are
 
@@ -24,9 +25,9 @@ Copy `.env.example` to `.env` to choose.
 - `src/data/live.ts`: reads projects saved by the current app. It never guesses data that app did not store.
 - `src/styles/tokens.css`: colours with the same names as the Figma variables, light and dark.
 
-## Not built yet
+## Progress
 
-New project, Resources, Financials, Onboarding, notifications, the checklist, documents and saving to the database.
+Releases 1 to 8 are built on this branch. See `docs/BUILD_PROGRESS.md` for what was tested and what is still open.
 
 ## AI drafts
 

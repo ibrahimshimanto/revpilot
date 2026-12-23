@@ -328,3 +328,20 @@ grant execute on function public.my_member(uuid), public.has_role(uuid, text), p
   public.can_see_money(uuid), public.save_project(uuid, uuid, uuid, uuid[], text, boolean, jsonb, jsonb, int), public.add_blocker(uuid, jsonb, text, date),
   public.clear_blocker(uuid, jsonb, text, date), public.can_grant(uuid, text[], text), public.update_member(uuid, text[], text, text, text, int, text),
   public.accept_invitation(text) to authenticated;
+
+-- Added after the security review: a blocker from someone who cannot edit the project is limited to the expected fields and size.
+create or replace function public.add_blocker(p_project uuid, p_blocker jsonb, p_log text, p_today date) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not public.can_open_project(p_project) then raise exception 'permission' using errcode = '42501'; end if;
+  if length(p_blocker::text) > 2000 or jsonb_typeof(p_blocker) <> 'object' or not (p_blocker ?& array['id','what','owner','clearBy']) then
+    raise exception 'This blocker is not valid.';
+  end if;
+  p_blocker := jsonb_strip_nulls(jsonb_build_object('id', p_blocker ->> 'id', 'what', left(p_blocker ->> 'what', 300), 'owner', left(p_blocker ->> 'owner', 120), 'clearBy', p_blocker ->> 'clearBy', 'holdsUp', left(p_blocker ->> 'holdsUp', 200)));
+  update public.projects_v2 set data = jsonb_set(jsonb_set(data, '{blockers}', coalesce(data -> 'blockers', '[]') || jsonb_build_array(p_blocker)),
+    '{activity}', jsonb_build_array(jsonb_build_object('on', p_today, 'text', left(p_log, 500))) || coalesce(data -> 'activity', '[]')),
+    version = version + 1, updated_at = now() where id = p_project;
+end $$;
+
+-- The database linter warns that signed-in people can call the functions above. That is by design:
+-- each checks permission itself, and the helpers (has_role, my_member, can_open_project, ...) only answer about the caller.

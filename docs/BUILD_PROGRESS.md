@@ -25,7 +25,7 @@ Roles add up: a person has a list of roles. The Owner includes every role.
 - [x] F. Release 5: Financials (invoices, late, profit and loss, export), Finance Home
 - [x] G. Release 6: Resources (team load, requests, clashes, time off, workload), My bookings, Homes
 - [x] H. Release 8: search, saved views, board, timeline, notifications, tour, organization switcher, password reset
-- [ ] I. Tests, build, browser checks in both modes, accessibility audit, fixes, deploy the preview
+- [x] I. Tests, build, browser checks in both modes, accessibility audit, fixes, deploy the preview
 
 ## Notes
 
@@ -34,3 +34,23 @@ Roles add up: a person has a list of roles. The Owner includes every role.
   Sami (team member) 2 without amounts.
 - The new projects table is `projects_v2`, because live already has `projects` (the old app's).
 - Sample sign-ins: farah, nadia, tanvir, leo, elena, sami, daniel, priya @studionorth.example (password kept outside Git).
+
+## Test results (23 December 2026)
+
+- 42 unit tests: permissions, money (currencies never added), forecasts, bookings and clashes, saving a project as two rows, CSV export.
+- 26 browser checks with sample data, one for each main action, across all six roles.
+- 18 browser checks against the test database, signing in as Nadia, Sami, Tanvir, Leo, Elena, Farah and a newly invited person.
+- Accessibility scan (axe, WCAG 2.2 AA): no problems on 22 pages in light and dark mode, plus search and the tour.
+- Bugs found and fixed: the tour looped on its first step; the invitation link lost its token; notifications from team members
+  were refused; the "Book a person" button did nothing; Owners saw "My bookings"; blockers from team members had no size limit.
+
+## Still open
+
+- The test database uses today's real date while the sample projects are dated 2027, so nothing shows as late there yet.
+  The sample data in the browser keeps the 10 March 2027 story.
+- Test runs left a few extra projects ("DB test kiosk"), blockers and sign-ins in the test database. Removing them needs the Owner's OK.
+- Password reset emails come from Supabase's built-in email, which sends only a few an hour, and the reset link needs the
+  preview address added under Supabase, Authentication, URL configuration.
+- Morning email is not sent: the Owner decides before release 8.
+- Nothing is on live yet. Going live needs: the schema on the live database, the two functions deployed there, the Gemini key added,
+  and v2 merged into main. Each needs the Owner's approval.

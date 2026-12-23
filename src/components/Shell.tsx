@@ -16,7 +16,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const booked = bookings.some(b => b.personId === me.id);
   const links: [string, string, IconName][] = [['/', 'Home', 'home'], ['/projects', 'Projects', 'folder']];
   if (plansResources(me) || has(me, 'Project manager')) links.push(['/resources', 'Resources', 'users']);
-  if (booked || has(me, 'Team member')) links.push(['/my-bookings', 'My bookings', 'calendar']);
+  if (booked || me.roles.includes('Team member')) links.push(['/my-bookings', 'My bookings', 'calendar']);
   if (seesFinancials(me)) links.push(['/financials', 'Financials', 'wallet']);
 
   useEffect(() => {
