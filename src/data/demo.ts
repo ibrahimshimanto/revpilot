@@ -31,6 +31,8 @@ export const DEMO_ORG: Org = {
     jobTitles: ['Managing director', 'Operations lead', 'Lead project manager', 'Project manager', 'Finance manager', 'Resource manager', 'Product designer', 'UI designer', 'Brand designer', 'UX researcher', 'Developer'],
     projectTypes: ['App', 'Website', 'Brand', 'Dashboard', 'Audit'],
     bookingRoles: ['Designer', 'Developer', 'Researcher', 'Brand designer'],
+    industries: ['Hospitality', 'Banking', 'Food and drink', 'Health', 'Logistics', 'Retail', 'Travel', 'Finance', 'Real estate', 'Education'],
+    platforms: ['Web', 'iOS', 'Android', 'Webflow', 'Shopify', 'Figma only'],
   },
   notifications: { morningEmail: false, ownerAlertDays: 3 },
 };
@@ -82,6 +84,11 @@ export const demoProjects = (): Project[] => [
       { from: '2027-03-12', to: '2027-03-26', reason: 'Two pages were added to the scope', on: '2027-02-22', by: 'Nadia Rahman' },
     ],
     confirmedEnd: '2027-03-26',
+    type: 'App', industry: 'Hospitality', platforms: ['iOS', 'Android', 'Web'],
+    summary: 'Redesign the hotel booking app so guests can book a room in under two minutes, and give front desk staff a simple web view of each day’s bookings.',
+    inScope: ['Research and UX audit', 'Design system', 'Core booking screens', 'Handoff files for developers'],
+    outScope: ['Front-end development', 'Loyalty programme screens', 'Marketing website'],
+    links: [{ id: 'l1', name: 'Figma file', url: 'https://www.figma.com/design/harbor-booking' }, { id: 'l2', name: 'Staging site', url: 'https://staging.harborhotels.example' }, { id: 'l3', name: 'Contract', url: 'https://drive.google.com/harbor-contract' }],
     blockers: [{ id: 'b1', what: 'waiting for payment API keys', owner: 'Omar Haddad', clearBy: '2027-03-12', holdsUp: 'Handoff and launch' }],
     activity: [
       { on: '2027-03-09', text: 'Omar Haddad reported a blocker: waiting for payment API keys' },
@@ -97,7 +104,7 @@ export const demoProjects = (): Project[] => [
     { name: 'Core screens', due: '2027-03-03', amount: 14000, sentOn: '2027-03-03', replyDue: '2027-03-08' },
     { name: 'Handoff and launch', due: '2027-03-26', amount: 12000 },
   ]),
-  project({ id: 'loyalty-portal', name: 'Loyalty portal', client: 'Northbank', contact: 'Joel Marsh', contactEmail: 'joel@northbank.example', managerId: 'nadia', team: ['Aisha Bello'], start: '2026-12-07', originalEnd: '2027-03-09' }, [
+  project({ id: 'loyalty-portal', name: 'Loyalty portal', client: 'Northbank', contact: 'Joel Marsh', contactEmail: 'joel@northbank.example', managerId: 'nadia', team: ['Aisha Bello'], start: '2026-12-07', originalEnd: '2027-03-09', type: 'Website', industry: 'Banking', platforms: ['Web'], summary: 'A members’ portal where Northbank customers see and spend their loyalty points.', inScope: ['Member research', 'Portal screens', 'Design handoff'], outScope: ['Points calculation rules'] }, [
     done('Discovery', '2026-12-21', 8000), done('Design', '2027-01-29', 12000),
     { name: 'Launch', due: '2027-03-09', amount: 15000, invoice: { sentOn: '2027-02-21', dueOn: '2027-03-07' } },
   ]),
@@ -112,7 +119,7 @@ export const demoProjects = (): Project[] => [
   project({ id: 'clinic-dashboard', name: 'Clinic dashboard', client: 'CareWell', contact: 'Tom Adeyemi', managerId: 'nadia', team: ['Sami Noor'], start: '2027-03-08', originalEnd: '2027-04-30', onboardingLeft: 2, checklist: newChecklist('2027-03-05', 'Nadia Rahman', ['Kickoff call held', 'Shared folder set up']) }, [
     done('Upfront', '2027-03-05', 6000), { name: 'Wireframes', due: '2027-03-26', amount: 8000 }, { name: 'Final screens', due: '2027-04-30', amount: 10000 },
   ]),
-  project({ id: 'fleet-tracker', name: 'Fleet tracker app', client: 'Volta', contact: 'Iris Novak', managerId: 'nadia', start: '2027-03-15', originalEnd: '2027-05-28', unstaffedRole: 'designer' }, [
+  project({ id: 'fleet-tracker', name: 'Fleet tracker app', client: 'Volta', contact: 'Iris Novak', managerId: 'nadia', start: '2027-03-15', originalEnd: '2027-05-28', unstaffedRole: 'designer', type: 'App', industry: 'Logistics', platforms: ['iOS', 'Android', 'Web'], summary: 'A driver app and a dispatcher dashboard to track deliveries live and cut late drop-offs.', inScope: ['Discovery workshops', 'Driver app screens', 'Dispatcher dashboard', 'Design handoff'], outScope: ['App development', 'Branding and logo'], links: [{ id: 'l1', name: 'Figma file', url: 'https://www.figma.com/design/volta-fleet' }] }, [
     { name: 'Discovery', due: '2027-04-02', amount: 7000 }, { name: 'Design', due: '2027-04-30', amount: 25000 }, { name: 'Handoff', due: '2027-05-28', amount: 20000 },
   ]),
   project({ id: 'grocery-app', name: 'Grocery app', client: 'Freshly', contact: 'Ana Ruiz', managerId: 'nadia', team: ['Theo Grant', 'Lucas Ferreira'], start: '2027-02-08', originalEnd: '2027-04-16' }, [

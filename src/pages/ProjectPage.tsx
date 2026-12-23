@@ -14,6 +14,7 @@ import { BlockerPanel, DatePanel, MilestonePanel, NewBlockerPanel } from '../com
 import { EmailPanel, NotePanel } from '../components/ai';
 import { ChecklistTab, DocumentsTab, EditPanel, InvoicePanel, StagePanel, TeamTab, stageActions, type StageAction } from '../components/manage';
 import { NotFound } from './Other';
+import { hasDetails, safeUrl, shortUrl } from '../lib/details';
 
 type Tab = 'Overview' | 'Checklist' | 'Documents' | 'Team' | 'Activity';
 
@@ -84,6 +85,7 @@ export function ProjectPage() {
             <div className="between"><h2>Milestones</h2>{amounts && <span className="sub small num">{money(collected(p), p.currency)}{p.value > 0 && ` of ${money(p.value, p.currency)}`} collected</span>}</div>
             {p.milestones.length ? <div className="box">{p.milestones.map(m => <MilestoneRow key={m.id} p={p} m={m} amounts={amounts} open={milestone?.id === m.id} onOpen={() => open(`milestone:${m.id}`)} />)}</div> : <p className="sub">No milestones yet.{manage && <> <button className="link" onClick={() => open('edit')}>Add milestones</button></>}</p>}
           </section>
+          <About p={p} onEdit={manage ? () => open('edit') : undefined} />
         </>}
         {tab === 'Checklist' && <ChecklistTab p={p} manage={manage} />}
         {tab === 'Documents' && <DocumentsTab p={p} canAdd={!readOnly && !p.archived} />}
@@ -135,5 +137,33 @@ function MilestoneRow({ p, m, amounts, open, onOpen }: { p: Project; m: Mileston
       {amounts && <span className="right"><span className="strong num">{money(m.amount, p.currency)}</span><br /><span className={`small num ${late ? 'late' : 'sub'}`}>{pay}</span></span>}
       <Icon name="right" size={16} />
     </button>
+  );
+}
+
+/** What the project is: client, industry, platforms, summary, scope and links. Never amounts. */
+function About({ p, onEdit }: { p: Project; onEdit?: () => void }) {
+  const filled = hasDetails(p);
+  const links = (p.links ?? []).flatMap(l => { const url = safeUrl(l.url); return url ? [{ ...l, url }] : []; });
+  return (
+    <section className="section" style={{ gap: 10 }} aria-labelledby="about-title">
+      <div className="between"><h2 id="about-title">About this project</h2>{onEdit && filled && <button className="link" onClick={onEdit}>Edit details</button>}</div>
+      {filled ? <dl className="box about">
+        <div><dt>Client</dt><dd>{p.client}{(p.contact || p.contactEmail) && <><br /><span className="sub small">{[p.contact, p.contactEmail].filter(Boolean).join(', ')}</span></>}</dd></div>
+        {p.industry && <div><dt>Industry</dt><dd>{p.industry}</dd></div>}
+        {!!p.platforms?.length && <div><dt>Platforms</dt><dd><ul className="tags">{p.platforms.map(x => <li key={x} className="tag">{x}</li>)}</ul></dd></div>}
+        {p.type && <div><dt>Type of project</dt><dd>{p.type}</dd></div>}
+        {p.summary && <div><dt>Summary</dt><dd className="summary">{p.summary}</dd></div>}
+        {(!!p.inScope?.length || !!p.outScope?.length) && <div><dt>Scope</dt><dd className="scope">
+          <div><span className="sub small strong">In scope</span>{p.inScope?.length ? <ul>{p.inScope.map((x, i) => <li key={i}><Icon name="check" size={14} className="on" />{x}</li>)}</ul> : <p className="sub small" style={{ marginTop: 8 }}>Not written yet</p>}</div>
+          <div><span className="sub small strong">Not in scope</span>{p.outScope?.length ? <ul>{p.outScope.map((x, i) => <li key={i}><Icon name="x" size={14} />{x}</li>)}</ul> : <p className="sub small" style={{ marginTop: 8 }}>Not written yet</p>}</div>
+        </dd></div>}
+        {links.length > 0 && <div><dt>Links</dt><dd><ul className="links">{links.map(l => <li key={l.id}><Icon name="link" size={14} /><a className="link" href={l.url} target="_blank" rel="noopener noreferrer">{l.name}<span className="sr"> (opens in a new tab)</span></a><span className="sub small">{shortUrl(l.url)}</span></li>)}</ul></dd></div>}
+      </dl>
+      : <div className="box about-empty">
+        <span className="strong">Nothing added yet</span>
+        <p className="sub">{onEdit ? 'Add the industry, platforms, scope and useful links, so everyone on the project knows what it covers and what it doesn’t.' : 'The project manager hasn’t added the industry, platforms, scope or links yet.'}</p>
+        {onEdit && <button className="btn" onClick={onEdit}><Icon name="plus" size={16} />Add project details</button>}
+      </div>}
+    </section>
   );
 }

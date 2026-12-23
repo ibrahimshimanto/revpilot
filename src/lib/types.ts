@@ -91,10 +91,21 @@ export interface Project {
   archived?: boolean;
   cancelReason?: string;
   type?: string;
+  /** What the client does, from the agency's Industries list. */
+  industry?: string;
+  /** What the work is built for, from the agency's Platforms list. */
+  platforms?: string[];
+  summary?: string;
+  inScope?: string[];
+  outScope?: string[];
+  /** Useful links, such as the design file, staging site or contract. Only http and https addresses are kept. */
+  links?: ProjectLink[];
   /** False when this person may not see the amounts; the amounts are then zero, not real. */
   amountsShown?: boolean;
   version?: number;
 }
+
+export interface ProjectLink { id: string; name: string; url: string }
 
 export type Health = 'On track' | 'At risk' | 'Off track' | 'Paused' | 'Completed' | 'Cancelled';
 
@@ -133,6 +144,6 @@ export interface Org {
   name: string;
   currency: string;
   /** Choices offered in forms; each agency edits them in Settings. */
-  lists: { jobTitles: string[]; projectTypes: string[]; bookingRoles: string[] };
+  lists: { jobTitles: string[]; projectTypes: string[]; bookingRoles: string[]; industries?: string[]; platforms?: string[] };
   notifications: { morningEmail: boolean; ownerAlertDays: number };
 }

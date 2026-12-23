@@ -9,6 +9,7 @@ import { Avatar, Facts, Field, Panel, Tabs } from '../components/ui';
 import { AiSettings } from '../components/AiSettings';
 import { replayTour } from '../components/Tour';
 import { Icon } from '../components/icons';
+import { listsOf } from '../lib/details';
 
 type Theme = 'light' | 'dark' | 'system';
 const OPTIONS: [Theme, string, string][] = [['light', 'Light', 'Bright screens'], ['dark', 'Dark', 'Easier at night'], ['system', 'Match my device', 'Follows your computer']];
@@ -197,9 +198,13 @@ function Agency() {
 
 function Lists() {
   const { org, saveOrg } = useStore();
-  const LABELS: [keyof typeof org.lists, string, string][] = [['projectTypes', 'Project types', 'Offered when starting a project'], ['jobTitles', 'Job titles', 'Offered when inviting people'], ['bookingRoles', 'Roles on a project', 'Offered when booking people']];
+  const lists = listsOf(org);
+  const LABELS: [keyof typeof lists, string, string][] = [['projectTypes', 'Project types', 'Offered when starting a project'], ['industries', 'Industries', 'The client’s line of business'], ['platforms', 'Platforms', 'What the work is built for. A project can have several.'], ['jobTitles', 'Job titles', 'Offered when inviting people'], ['bookingRoles', 'Roles on a project', 'Offered when booking people']];
   return (
-    <div className="stack" style={{ gap: 32, maxWidth: 640 }}>{LABELS.map(([k, label, note]) => <ListEditor key={k} label={label} note={note} items={org.lists[k]} onSave={items => void saveOrg({ lists: { ...org.lists, [k]: items } }, `${label} saved`)} />)}</div>
+    <div className="stack" style={{ gap: 32, maxWidth: 640 }}>
+      {LABELS.map(([k, label, note]) => <ListEditor key={k} label={label} note={note} items={lists[k]} onSave={items => void saveOrg({ lists: { ...lists, [k]: items } }, `${label} saved`)} />)}
+      <p className="sub small">Removing a choice keeps it on the projects that already use it.</p>
+    </div>
   );
 }
 

@@ -8,13 +8,15 @@ export const Avatar = ({ name }: { name: string }) => (
   <span className="avatar" aria-hidden="true">{name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase()}</span>
 );
 
-export function Field({ label, error, children }: { label: string; error?: string; children: ReactElement<Record<string, unknown>> }) {
+export function Field({ label, error, hint, hideLabel, children }: { label: string; error?: string; hint?: string; hideLabel?: boolean; children: ReactElement<Record<string, unknown>> }) {
   const id = useId();
+  const described = [error && `${id}-e`, hint && `${id}-h`].filter(Boolean).join(' ') || undefined;
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
-      {cloneElement(children, { id, 'aria-invalid': error ? true : undefined, 'aria-describedby': error ? `${id}-e` : undefined })}
+      <label htmlFor={id} className={hideLabel ? 'sr' : undefined}>{label}</label>
+      {cloneElement(children, { id, 'aria-invalid': error ? true : undefined, 'aria-describedby': described })}
       {error && <span className="error" id={`${id}-e`}>{error}</span>}
+      {hint && <span className="sub small" id={`${id}-h`}>{hint}</span>}
     </div>
   );
 }

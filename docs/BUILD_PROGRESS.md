@@ -26,6 +26,9 @@ Roles add up: a person has a list of roles. The Owner includes every role.
 - [x] G. Release 6: Resources (team load, requests, clashes, time off, workload), My bookings, Homes
 - [x] H. Release 8: search, saved views, board, timeline, notifications, tour, organization switcher, password reset
 - [x] I. Tests, build, browser checks in both modes, accessibility audit, fixes, deploy the preview
+- [x] J. About this project (Owner's request, 23 December): industry, platforms, summary, in scope and not in scope,
+  and links, on the Overview, in New project and in Edit. Industries and Platforms are new lists in Settings.
+  Designed first in Figma, section "Project details: client, scope and links".
 
 ## Notes
 
@@ -43,6 +46,15 @@ Roles add up: a person has a list of roles. The Owner includes every role.
 - Accessibility scan (axe, WCAG 2.2 AA): no problems on 22 pages in light and dark mode, plus search and the tour.
 - Bugs found and fixed: the tour looped on its first step; the invitation link lost its token; notifications from team members
   were refused; the "Book a person" button did nothing; Owners saw "My bookings"; blockers from team members had no size limit.
+
+## About this project (23 December 2026)
+
+- The details live in the project row everyone on the project can read, never with the amounts. Team members see them but can't edit.
+- Links open in a new tab and only web addresses (http or https) are kept; "javascript:" and similar are refused when saving and again when showing.
+- AI drafts now get the industry, platforms, type, summary and scope, still with the client's name, contact and amounts taken out. Links are never sent.
+- No database change was needed. Agencies made before this get default Industries and Platforms lists until they edit them.
+- Checks: 54 unit tests (12 new), 9 browser checks with sample data (no accessibility problems in light or dark mode, no sideways
+  scroll on a phone), and 3 against the test database. Booking app redesign and Fleet tracker app in the test database have sample details.
 
 ## Still open
 

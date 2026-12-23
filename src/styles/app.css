@@ -311,3 +311,35 @@ select:disabled { cursor: not-allowed; opacity: .6; }
 .badge[data-state='Not sent'] { color: var(--accent-text); background: var(--bg-selected); }
 .badge[data-state='Not yet'] { color: var(--text-secondary); background: var(--status-neutral-bg); }
 .badge[data-state='Paid'] { color: var(--status-on-track-text); background: var(--status-on-track-bg); }
+
+/* About this project */
+.field textarea[rows] { min-height: 0; }
+.pick { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 16px; font-size: 13px; background: var(--bg-surface); cursor: pointer; }
+.pick:hover { background: var(--bg-control); }
+.pick[aria-pressed='true'] { background: var(--bg-inverse); color: var(--text-inverse); border-color: var(--bg-inverse); }
+.pick:focus-visible { outline: 2px solid var(--accent-default); outline-offset: 2px; }
+.link-edit { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; gap: 8px; align-items: start; }
+.link-edit .icon-btn { margin-top: 4px; }
+.panel .link-edit { grid-template-columns: minmax(0, 1fr) auto; }
+.panel .link-edit > .field:first-child { grid-column: 1 / -1; }
+.about { display: grid; }
+.about > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; padding: 12px 16px; }
+.about dt { color: var(--text-secondary); }
+.about dd { margin: 0; min-width: 0; }
+.about .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.about .tag { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 1px solid var(--border-default); border-radius: 13px; font-size: 13px; }
+.scope { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.scope ul { display: grid; gap: 8px; margin-top: 8px; }
+.scope li { display: flex; gap: 8px; align-items: flex-start; }
+.scope li svg { flex: none; margin-top: 3px; }
+.about .links { display: grid; gap: 8px; }
+.about .links li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; min-width: 0; }
+.about .links .sub { overflow-wrap: anywhere; }
+.about .summary { white-space: pre-wrap; overflow-wrap: anywhere; }
+.about-empty { padding: 20px; display: grid; gap: 12px; justify-items: start; }
+.box.about-empty > * + * { border-top: 0; }
+@media (max-width: 720px) {
+  .about > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .scope, .link-edit { grid-template-columns: minmax(0, 1fr); }
+}
+.scope svg.on { color: var(--status-on-track-text); } .scope svg:not(.on) { color: var(--text-secondary); }
