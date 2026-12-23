@@ -336,8 +336,7 @@ select:disabled { cursor: not-allowed; opacity: .6; }
 .about .links li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; min-width: 0; }
 .about .links .sub { overflow-wrap: anywhere; }
 .about .summary { white-space: pre-wrap; overflow-wrap: anywhere; }
-.about-empty { padding: 20px; display: grid; gap: 12px; justify-items: start; }
-.box.about-empty > * + * { border-top: 0; }
+.about-empty { padding: 20px; display: grid; gap: 12px; justify-items: start; border: 1px solid var(--border-default); border-radius: var(--radius-surface); }
 @media (max-width: 720px) {
   .about > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .scope, .link-edit { grid-template-columns: minmax(0, 1fr); }

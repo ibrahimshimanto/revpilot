@@ -159,7 +159,7 @@ function About({ p, onEdit }: { p: Project; onEdit?: () => void }) {
         </dd></div>}
         {links.length > 0 && <div><dt>Links</dt><dd><ul className="links">{links.map(l => <li key={l.id}><Icon name="link" size={14} /><a className="link" href={l.url} target="_blank" rel="noopener noreferrer">{l.name}<span className="sr"> (opens in a new tab)</span></a><span className="sub small">{shortUrl(l.url)}</span></li>)}</ul></dd></div>}
       </dl>
-      : <div className="box about-empty">
+      : <div className="about-empty">
         <span className="strong">Nothing added yet</span>
         <p className="sub">{onEdit ? 'Add the industry, platforms, scope and useful links, so everyone on the project knows what it covers and what it doesn’t.' : 'The project manager hasn’t added the industry, platforms, scope or links yet.'}</p>
         {onEdit && <button className="btn" onClick={onEdit}><Icon name="plus" size={16} />Add project details</button>}
