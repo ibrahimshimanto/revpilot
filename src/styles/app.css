@@ -292,3 +292,22 @@ a.tile:hover { background: var(--bg-subtle); }
   .gantt-head, .gantt-row { grid-template-columns: 140px minmax(0, 1fr); }
   .tour-card { left: 16px !important; right: 16px; width: auto; }
 }
+
+/* Dropdowns: one chevron, set in from the edge, the same everywhere (light and dark). */
+select {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 36px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2363636e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 12px center !important; background-size: 16px !important;
+  cursor: pointer;
+}
+[data-theme='dark'] select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important; }
+select:disabled { cursor: not-allowed; opacity: .6; }
+.sample select { padding-right: 30px !important; background-position: right 8px center !important; }
+
+/* Where an invoice stands */
+.badge[data-state='Late'] { color: var(--status-off-track-text); background: var(--status-off-track-bg); }
+.badge[data-state='Due'] { color: var(--status-attention-text); background: var(--status-attention-bg); }
+.badge[data-state='Not sent'] { color: var(--accent-text); background: var(--bg-selected); }
+.badge[data-state='Not yet'] { color: var(--text-secondary); background: var(--status-neutral-bg); }
+.badge[data-state='Paid'] { color: var(--status-on-track-text); background: var(--status-on-track-bg); }

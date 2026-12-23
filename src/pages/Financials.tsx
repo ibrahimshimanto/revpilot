@@ -52,7 +52,7 @@ function InvoiceTable({ rows, onRecord, emptyText }: { rows: InvoiceRow[]; onRec
       <tbody>{rows.map(r => (
         <tr key={r.p.id + r.m.id}>
           <td><Link className="strong" to={`/projects/${r.p.id}?open=milestone:${r.m.id}`}>{r.m.name}</Link><br /><span className="sub small">{r.p.name}, {r.p.client}</span></td>
-          <td className={r.state === 'Late' ? 'late' : r.state === 'Paid' ? 'sub' : ''}>{r.state === 'Late' ? `${days(r.daysLate)} late` : r.state === 'Not yet' ? 'Not approved yet' : r.state === 'Not sent' ? 'Approved, not invoiced' : r.state}</td>
+          <td><span className="badge" data-state={r.state}>{r.state === 'Late' ? `${days(r.daysLate)} late` : r.state === 'Not yet' ? 'Not approved yet' : r.state === 'Not sent' ? 'Approved, not invoiced' : r.state === 'Due' ? 'Invoice sent' : 'Paid'}</span></td>
           <td className="sub">{r.m.invoice?.sentOn ? shortDay(r.m.invoice.sentOn, today) : '–'}</td>
           <td className={r.state === 'Late' ? 'late' : 'sub'}>{r.m.invoice?.dueOn ? shortDay(r.m.invoice.dueOn, today) : '–'}</td>
           <td className="right num">{money(r.m.amount, r.p.currency)}</td>
