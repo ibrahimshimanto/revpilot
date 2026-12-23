@@ -56,8 +56,8 @@ export async function loadLive(today: Day): Promise<{ me: Person; people: Person
   if (member.error || rows.error) throw new Error('The projects could not be loaded.');
   if (!member.data) throw new Error('This account is not a member of the agency yet.');
   const owner = member.data.role === 'Super admin';
-  const me: Person = { id: member.data.pm, name: member.data.name, role: owner ? 'Owner' : 'Project manager', jobTitle: '', amounts: owner ? 'all' : 'own' };
+  const me: Person = { id: member.data.pm, name: member.data.name, roles: [owner ? 'Owner' : 'Project manager'], jobTitle: '', amounts: owner ? 'all' : 'own' };
   const projects = rows.data.map(r => r.data).filter((d: any) => !d.archived && !d.sample).map((d: any) => fromLegacy(d, today));
-  const managers = [...new Set(projects.map(p => p.managerId))].filter(id => id !== me.id).map((id): Person => ({ id, name: id, role: 'Project manager', jobTitle: '', amounts: 'own' }));
+  const managers = [...new Set(projects.map(p => p.managerId))].filter(id => id !== me.id).map((id): Person => ({ id, name: id, roles: ['Project manager'], jobTitle: '', amounts: 'own' }));
   return { me, people: [me, ...managers], projects };
 }

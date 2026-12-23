@@ -1,14 +1,62 @@
-import type { Milestone, Person, Project } from '../lib/types';
+import type { Booking, Milestone, Org, Person, Project, TimeOff } from '../lib/types';
+import { newChecklist } from '../lib/checklist';
 
 /** Fictional sample data. "Today" is fixed so the sample always tells the same story. */
 export const DEMO_TODAY = '2027-03-10';
 
 export const DEMO_PEOPLE: Person[] = [
-  { id: 'nadia', name: 'Nadia Rahman', role: 'Project manager', jobTitle: 'Lead project manager', amounts: 'own' },
-  { id: 'farah', name: 'Farah Siddiqui', role: 'Owner', jobTitle: 'Managing director', amounts: 'all' },
-  { id: 'sami', name: 'Sami Noor', role: 'Team member', jobTitle: 'UI designer', amounts: 'hidden' },
-  { id: 'daniel', name: 'Daniel Cho', role: 'Project manager', jobTitle: 'Project manager', amounts: 'own' },
-  { id: 'priya', name: 'Priya Nair', role: 'Project manager', jobTitle: 'Project manager', amounts: 'own' },
+  { id: 'nadia', name: 'Nadia Rahman', email: 'nadia@studionorth.example', roles: ['Project manager'], jobTitle: 'Lead project manager', amounts: 'own', capacity: 40 },
+  { id: 'farah', name: 'Farah Siddiqui', email: 'farah@studionorth.example', roles: ['Owner'], jobTitle: 'Managing director', amounts: 'all', capacity: 40 },
+  { id: 'sami', name: 'Sami Noor', email: 'sami@studionorth.example', roles: ['Team member'], jobTitle: 'UI designer', amounts: 'hidden', capacity: 40 },
+  { id: 'tanvir', name: 'Tanvir Hasan', email: 'tanvir@studionorth.example', roles: ['Admin'], jobTitle: 'Operations lead', amounts: 'hidden', capacity: 40 },
+  { id: 'leo', name: 'Leo Martins', email: 'leo@studionorth.example', roles: ['Finance'], jobTitle: 'Finance manager', amounts: 'all', capacity: 40 },
+  { id: 'elena', name: 'Elena Petrova', email: 'elena@studionorth.example', roles: ['Resource manager'], jobTitle: 'Resource manager', amounts: 'hidden', capacity: 40 },
+  { id: 'daniel', name: 'Daniel Cho', email: 'daniel@studionorth.example', roles: ['Project manager'], jobTitle: 'Project manager', amounts: 'own', capacity: 40 },
+  { id: 'priya', name: 'Priya Nair', email: 'priya@studionorth.example', roles: ['Project manager'], jobTitle: 'Project manager', amounts: 'own', capacity: 40 },
+  { id: 'marcus', name: 'Marcus Webb', email: 'marcus@studionorth.example', roles: ['Project manager'], jobTitle: 'Project manager', amounts: 'own', capacity: 40 },
+  { id: 'maya', name: 'Maya Torres', email: 'maya@studionorth.example', roles: ['Team member'], jobTitle: 'Product designer', amounts: 'hidden', capacity: 40 },
+  { id: 'omar', name: 'Omar Haddad', email: 'omar@studionorth.example', roles: ['Team member'], jobTitle: 'Developer', amounts: 'hidden', capacity: 40 },
+  { id: 'aisha', name: 'Aisha Bello', email: 'aisha@studionorth.example', roles: ['Team member'], jobTitle: 'UX researcher', amounts: 'hidden', capacity: 32 },
+  { id: 'hana', name: 'Hana Kim', email: 'hana@studionorth.example', roles: ['Team member'], jobTitle: 'Brand designer', amounts: 'hidden', capacity: 40 },
+  { id: 'theo', name: 'Theo Grant', email: 'theo@studionorth.example', roles: ['Team member'], jobTitle: 'Developer', amounts: 'hidden', capacity: 40 },
+  { id: 'lucas', name: 'Lucas Ferreira', email: 'lucas@studionorth.example', roles: ['Team member'], jobTitle: 'Product designer', amounts: 'hidden', capacity: 40 },
+];
+
+/** People offered in the "View as" menu, so each role can be tried. */
+export const DEMO_VIEW_AS = ['nadia', 'farah', 'tanvir', 'leo', 'elena', 'sami'];
+
+export const DEMO_ORG: Org = {
+  id: 'studio-north', name: 'Studio North', currency: 'USD',
+  lists: {
+    jobTitles: ['Managing director', 'Operations lead', 'Lead project manager', 'Project manager', 'Finance manager', 'Resource manager', 'Product designer', 'UI designer', 'Brand designer', 'UX researcher', 'Developer'],
+    projectTypes: ['App', 'Website', 'Brand', 'Dashboard', 'Audit'],
+    bookingRoles: ['Designer', 'Developer', 'Researcher', 'Brand designer'],
+  },
+  notifications: { morningEmail: false, ownerAlertDays: 3 },
+};
+
+const b = (id: string, personId: string, projectId: string, role: string, start: string, end: string, hoursPerWeek: number, status: Booking['status'] = 'confirmed', requestedBy?: string): Booking =>
+  ({ id, personId, projectId, role, start, end, hoursPerWeek, status, ...(requestedBy && { requestedBy }) });
+
+export const demoBookings = (): Booking[] => [
+  b('bk1', 'maya', 'booking-app', 'Designer', '2027-01-04', '2027-03-26', 24),
+  b('bk2', 'sami', 'booking-app', 'Designer', '2027-02-01', '2027-03-26', 16),
+  b('bk3', 'omar', 'booking-app', 'Developer', '2027-02-15', '2027-03-26', 32),
+  b('bk4', 'aisha', 'loyalty-portal', 'Researcher', '2026-12-07', '2027-03-09', 24),
+  b('bk5', 'hana', 'brand-refresh', 'Brand designer', '2027-01-11', '2027-04-02', 32),
+  b('bk6', 'sami', 'clinic-dashboard', 'Designer', '2027-03-08', '2027-04-30', 24),
+  b('bk7', 'theo', 'grocery-app', 'Developer', '2027-02-08', '2027-04-16', 40),
+  b('bk8', 'lucas', 'grocery-app', 'Designer', '2027-02-08', '2027-04-16', 32),
+  b('bk9', 'maya', 'system-audit', 'Designer', '2027-02-15', '2027-03-22', 24),
+  b('bk10', 'omar', 'property-portal', 'Developer', '2026-11-16', '2027-03-12', 16),
+  b('bk11', 'lucas', 'fleet-tracker', 'Designer', '2027-03-15', '2027-05-28', 24, 'requested', 'nadia'),
+  b('bk12', 'hana', 'rebrand', 'Brand designer', '2027-03-15', '2027-03-31', 16, 'requested', 'priya'),
+];
+
+export const demoTimeOff = (): TimeOff[] => [
+  { id: 'to1', personId: 'maya', start: '2027-03-15', end: '2027-03-19', kind: 'Holiday', status: 'approved' },
+  { id: 'to2', personId: 'sami', start: '2027-03-29', end: '2027-03-31', kind: 'Holiday', status: 'requested', note: 'Family visit' },
+  { id: 'to3', personId: 'omar', start: '2027-03-11', end: '2027-03-11', kind: 'Sick', status: 'approved' },
 ];
 
 type M = Partial<Milestone> & Pick<Milestone, 'name' | 'due' | 'amount'>;
@@ -61,7 +109,7 @@ export const demoProjects = (): Project[] => [
       { from: '2027-03-19', to: '2027-04-02', reason: 'Packaging was added to the scope', on: '2027-03-05', by: 'Nadia Rahman' },
     ],
   }, [done('Strategy', '2027-01-29', 9000), { name: 'Homepage review', due: '2027-03-12', amount: 4000 }, { name: 'Guidelines', due: '2027-04-02', amount: 5000 }]),
-  project({ id: 'clinic-dashboard', name: 'Clinic dashboard', client: 'CareWell', contact: 'Tom Adeyemi', managerId: 'nadia', team: ['Sami Noor'], start: '2027-03-08', originalEnd: '2027-04-30', onboardingLeft: 2 }, [
+  project({ id: 'clinic-dashboard', name: 'Clinic dashboard', client: 'CareWell', contact: 'Tom Adeyemi', managerId: 'nadia', team: ['Sami Noor'], start: '2027-03-08', originalEnd: '2027-04-30', onboardingLeft: 2, checklist: newChecklist('2027-03-05', 'Nadia Rahman', ['Kickoff call held', 'Shared folder set up']) }, [
     done('Upfront', '2027-03-05', 6000), { name: 'Wireframes', due: '2027-03-26', amount: 8000 }, { name: 'Final screens', due: '2027-04-30', amount: 10000 },
   ]),
   project({ id: 'fleet-tracker', name: 'Fleet tracker app', client: 'Volta', contact: 'Iris Novak', managerId: 'nadia', start: '2027-03-15', originalEnd: '2027-05-28', unstaffedRole: 'designer' }, [

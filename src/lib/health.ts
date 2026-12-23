@@ -1,5 +1,6 @@
 import type { Day, Health, Project } from './types';
 import { addDays, days, daysBetween, longDay, workingDaysBetween } from './dates';
+import { onboardingLeft } from './checklist';
 
 /** Standard agency timings. Each agency will be able to change these in Settings. */
 export const TIMINGS = { staffingDays: 5, movedDays: 14, movedTimes: 3, ownerWorkingDays: 3, reportDays: 2 };
@@ -67,8 +68,9 @@ export function reasons(p: Project, today: Day): Reason[] {
     out.push({ kind: 'blocker', level: over ? 'off' : 'risk', title: `Blocked: ${b.what}`, why: over ? `${b.owner} was due to clear it on ${day(b.clearBy)}` : `${b.owner} will clear it by ${day(b.clearBy)}`, step: `Clear a blocker: ${b.what}`, button: 'Open blocker', when: over ? late(b.clearBy, today) : b.clearBy === today ? 'Today' : `By ${day(b.clearBy)}`, late: over, due: b.clearBy, since: over ? addDays(b.clearBy, 1) : today, blockerId: b.id });
   }
 
-  if (p.onboardingLeft > 0 && p.start <= today)
-    out.push({ kind: 'onboarding', level: 'risk', title: `${p.onboardingLeft} onboarding ${p.onboardingLeft === 1 ? 'check is' : 'checks are'} not finished`, why: 'Work has started without them', step: `Finish ${p.onboardingLeft} onboarding ${p.onboardingLeft === 1 ? 'check' : 'checks'}`, button: 'Open project', when: 'Today', late: false, due: today, since: p.start });
+  const left = onboardingLeft(p);
+  if (left > 0 && p.start <= today)
+    out.push({ kind: 'onboarding', level: 'risk', title: `${left} onboarding ${left === 1 ? 'check is' : 'checks are'} not finished`, why: 'Work has started without them', step: `Finish ${left} onboarding ${left === 1 ? 'check' : 'checks'}`, button: 'Open project', when: 'Today', late: false, due: today, since: p.start });
 
   if (p.unstaffedRole && daysBetween(today, p.start) <= TIMINGS.staffingDays)
     out.push({ kind: 'staffing', level: 'risk', title: `No ${p.unstaffedRole} is booked`, why: p.start > today ? `Work starts on ${day(p.start)}` : 'Work has already started', step: `Book a ${p.unstaffedRole}`, button: 'Open project', when: p.start > today ? `Starts ${day(p.start)}` : 'Today', late: false, due: p.start > today ? p.start : today, since: addDays(p.start, -TIMINGS.staffingDays) });
