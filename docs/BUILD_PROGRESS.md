@@ -20,11 +20,11 @@ Roles add up: a person has a list of roles. The Owner includes every role.
 - [x] A. Roles as a list, permissions in one file, more sample data (bookings, time off, checklist, documents)
 - [x] B. One store for demo and db modes, with saving, Undo and error messages
 - [x] C. Test database: tables, rules, sample data, a sign-in for each sample person, invitation links
-- [ ] D. Release 2: Settings (Members, Organization, Lists, Notifications), invitations, two roles
-- [ ] E. Release 3/4: new project, edit, pause, resume, cancel, complete, close, archive, handover, checklist, documents, team
-- [ ] F. Release 5: Financials (invoices, late, profit and loss, export), Finance Home
-- [ ] G. Release 6: Resources (team load, requests, clashes, time off, workload), My bookings, Homes
-- [ ] H. Release 8: search, saved views, board, timeline, notifications, tour, organization switcher, password reset
+- [x] D. Release 2: Settings (Members, Organization, Lists, Notifications), invitations, two roles
+- [x] E. Release 3/4: new project, edit, pause, resume, cancel, complete, close, archive, handover, checklist, documents, team
+- [x] F. Release 5: Financials (invoices, late, profit and loss, export), Finance Home
+- [x] G. Release 6: Resources (team load, requests, clashes, time off, workload), My bookings, Homes
+- [x] H. Release 8: search, saved views, board, timeline, notifications, tour, organization switcher, password reset
 - [ ] I. Tests, build, browser checks in both modes, accessibility audit, fixes, deploy the preview
 
 ## Notes

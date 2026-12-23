@@ -15,7 +15,7 @@ export function AiSettings() {
   // The switch moves at once; it moves back if saving fails.
   const [on, setOn] = useState(ai.on);
   useEffect(() => setOn(ai.on), [ai.on]);
-  if (!AI_CONFIGURED || me.role !== 'Owner') return null;
+  if (!AI_CONFIGURED || !me.roles.includes('Owner')) return null;
 
   async function change(c: { enabled?: boolean; daily_cap?: number }, done: string) {
     if (await ai.save(c)) notify(done);

@@ -6,13 +6,14 @@ import { daysLate, money, owed, paid } from '../lib/money';
 import { Icon } from './icons';
 import { Facts, Field, Panel } from './ui';
 import { AiFlag, DraftButton, useDraft } from './ai';
+import { InvoicePanel } from './manage';
 
 type Common = { p: Project; onClose: () => void };
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-export function MilestonePanel({ p, m, amounts, manage, onClose }: Common & { m: Milestone; amounts: boolean; manage: boolean }) {
+export function MilestonePanel({ p, m, amounts, manage, money: canMoney, onClose }: Common & { m: Milestone; amounts: boolean; manage: boolean; money: boolean }) {
   const { today } = useStore();
-  const [step, setStep] = useState<'' | 'approve' | 'pay'>('');
+  const [step, setStep] = useState<'' | 'approve' | 'pay' | 'invoice'>('');
   const waiting = !!m.sentOn && !m.approved;
   const due = m.replyDue ?? m.due;
   const payLate = daysLate(m, today);
@@ -20,6 +21,7 @@ export function MilestonePanel({ p, m, amounts, manage, onClose }: Common & { m:
   const sub = replyLate ? `Reply is ${days(daysBetween(due, today))} late` : amounts && payLate ? `Payment is ${days(payLate)} late` : m.approved ? 'Approved' : waiting ? 'Waiting for the client' : `Due ${longDay(m.due, today)}`;
   if (step === 'approve') return <ApprovePanel p={p} m={m} onClose={() => setStep('')} />;
   if (step === 'pay') return <PaymentPanel p={p} m={m} onClose={() => setStep('')} />;
+  if (step === 'invoice') return <InvoicePanel p={p} m={m} onClose={() => setStep('')} />;
   return (
     <Panel title={cap(m.name)} sub={sub} late={replyLate || (amounts && payLate > 0)} onClose={onClose}>
       <Facts rows={[
@@ -32,11 +34,12 @@ export function MilestonePanel({ p, m, amounts, manage, onClose }: Common & { m:
         amounts && paid(m) > 0 && owed(m) > 0 && ['Still owed', money(owed(m), p.currency), payLate > 0],
         amounts && !!m.invoice?.dueOn && owed(m) > 0 && ['Payment due', longDay(m.invoice.dueOn, today), payLate > 0],
       ]} />
-      {manage && (replyLate || payLate > 0) && <Reminder p={p} m={m} about={replyLate ? 'approval' : 'payment'} />}
-      {manage && <div className="actions">
-        {!m.sentOn && !m.approved && <SendButton p={p} m={m} />}
-        {waiting && <button className="btn wide" onClick={() => setStep('approve')}>Record approval</button>}
-        {amounts && m.invoice && owed(m) > 0 && <button className="btn wide" onClick={() => setStep('pay')}>Record payment</button>}
+      {(manage || canMoney) && (replyLate || payLate > 0) && <Reminder p={p} m={m} about={replyLate ? 'approval' : 'payment'} />}
+      {(manage || canMoney) && <div className="actions">
+        {manage && !m.sentOn && !m.approved && <SendButton p={p} m={m} />}
+        {manage && waiting && <button className="btn wide" onClick={() => setStep('approve')}>Record approval</button>}
+        {canMoney && m.approved && !m.invoice && owed(m) > 0 && <button className="btn wide" onClick={() => setStep('invoice')}>Record invoice</button>}
+        {canMoney && m.invoice && owed(m) > 0 && <button className="btn wide" onClick={() => setStep('pay')}>Record payment</button>}
       </div>}
     </Panel>
   );
@@ -120,19 +123,19 @@ function PaymentPanel({ p, m, onClose }: Common & { m: Milestone }) {
 }
 
 export function BlockerPanel({ p, b, manage, onClose }: Common & { b: Blocker; manage: boolean }) {
-  const { today, update } = useStore();
+  const { today, clearBlocker } = useStore();
   const over = !b.clearedOn && b.clearBy < today;
   return (
     <Panel title="Blocker" sub={b.clearedOn ? 'Cleared' : over ? `${days(daysBetween(b.clearBy, today))} late` : 'Open'} late={over} onClose={onClose}>
       <p className="strong">{cap(b.what)}</p>
       <Facts rows={[['Who will clear it', b.owner], ['Clear it by', longDay(b.clearBy, today), over], !!b.holdsUp && ['Holds up', b.holdsUp]]} />
-      {manage && !b.clearedOn && <button className="btn primary wide" onClick={() => { update(p.id, x => ({ ...x, blockers: x.blockers.map(y => (y.id === b.id ? { ...y, clearedOn: today } : y)) }), 'Blocker cleared', `Blocker cleared: ${b.what}`); onClose(); }}>Mark as cleared</button>}
+      {manage && !b.clearedOn && <button className="btn primary wide" onClick={() => { clearBlocker(p, b); onClose(); }}>Mark as cleared</button>}
     </Panel>
   );
 }
 
 export function NewBlockerPanel({ p, onClose }: Common) {
-  const { me, people, today, update } = useStore();
+  const { people, today, reportBlocker, tell } = useStore();
   const names = [...new Set([people.find(x => x.id === p.managerId)?.name ?? p.managerId, ...p.team])];
   const [what, setWhat] = useState('');
   const [owner, setOwner] = useState(names[0]);
@@ -142,7 +145,8 @@ export function NewBlockerPanel({ p, onClose }: Common) {
   function save(e: FormEvent) {
     e.preventDefault();
     if (!what.trim()) return setError('Say what is stuck.');
-    update(p.id, x => ({ ...x, blockers: [...x.blockers, { id: crypto.randomUUID(), what: what.trim(), owner, clearBy, holdsUp: holdsUp || undefined }] }), 'Blocker reported', `${me.name} reported a blocker: ${what.trim()}`);
+    reportBlocker(p, { id: crypto.randomUUID(), what: what.trim(), owner, clearBy, holdsUp: holdsUp || undefined });
+    tell(people.filter(x => x.name === owner || x.id === p.managerId).map(x => x.id), `New blocker on ${p.name}: ${what.trim()}`, `/projects/${p.id}`);
     onClose();
   }
   return (

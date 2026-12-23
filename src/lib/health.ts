@@ -103,8 +103,8 @@ export function offTrackFor(p: Project, today: Day) {
 }
 
 /** The Owner hears about a project when it stays stuck, or when its plan keeps moving. */
-export const needsOwner = (p: Project, today: Day) =>
-  offTrackFor(p, today) > TIMINGS.ownerWorkingDays - 1 ? 'stuck' : reasons(p, today).some(r => r.kind === 'moved') ? 'moved' : null;
+export const needsOwner = (p: Project, today: Day, workingDays = TIMINGS.ownerWorkingDays) =>
+  offTrackFor(p, today) > workingDays - 1 ? 'stuck' : reasons(p, today).some(r => r.kind === 'moved') ? 'moved' : null;
 
 /** What the projects table shows as the next step. */
 export function nextStep(p: Project, today: Day): string {
