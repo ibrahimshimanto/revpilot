@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { supabase } from '../data/live';
 import { MODE } from '../data/backend';
 import { Plane } from '../components/icons';
@@ -9,7 +9,8 @@ const Frame = ({ children }: { children: React.ReactNode }) => <div className="c
 
 /** Opening an invitation link: make an account, or join with the one you have. */
 export function Join() {
-  const { token = '' } = useParams();
+  // This page sits outside the app's routes, so the token comes from the address itself.
+  const token = decodeURIComponent(useLocation().pathname.replace(/^\/join\//, '').split('/')[0] ?? '');
   const go = useNavigate();
   const [invite, setInvite] = useState<{ email: string; org: string } | null>(null);
   const [problem, setProblem] = useState('');

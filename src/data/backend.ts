@@ -134,7 +134,9 @@ export const database = {
       fail('save this view')((await db().from('saved_views').upsert({ id: v.id, org_id, member_id: v.ownerId, name: v.name, shared: v.shared, filters: v.filters })).error);
     } else if (kind === 'notice') {
       const n = row as Notice;
-      fail('save this notification')((await db().from('notices').upsert({ id: n.id, org_id, member_id: n.personId, text: n.text, link: n.to, read_at: n.read ? new Date().toISOString() : null })).error);
+      // A new notice is for someone else, so it is inserted; only its reader may mark it read.
+      if (n.read) fail('mark this as read')((await db().from('notices').update({ read_at: new Date().toISOString() }).eq('id', n.id)).error);
+      else fail('send this notification')((await db().from('notices').insert({ id: n.id, org_id, member_id: n.personId, text: n.text, link: n.to })).error);
     } else if (kind === 'invitation') {
       const i = row as Invitation;
       fail('save this invitation')((await db().from('invitations').upsert({ id: i.id, org_id, email: i.email, roles: i.roles, amounts: i.amounts, token: i.token, created_by: i.createdBy, expires_at: i.expiresOn, revoked: !!i.revoked })).error);

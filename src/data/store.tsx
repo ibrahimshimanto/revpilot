@@ -202,7 +202,13 @@ export function StoreProvider({ children, fallback }: { children: ReactNode; fal
         database.blocker(p.id, 'clear', { id: b.id }, log, today).then(() => { notify('Blocker cleared'); void load(); }, e => { setProject(p); notify(message(e), 'problem'); });
       },
       tell(personIds, text, to) {
-        for (const personId of new Set(personIds)) if (personId && personId !== snap.me.id) void put('notice', { id: newId(), personId, on: new Date().toISOString(), text, to }, '', false);
+        // Telling colleagues never gets in the way: the change itself is already saved.
+        for (const personId of new Set(personIds)) {
+          if (!personId || personId === snap.me.id) continue;
+          const notice = { id: newId(), personId, on: new Date().toISOString(), text, to };
+          if (MODE === 'db') void database.save('notice', notice, snap).catch(() => undefined);
+          else setRow('notice', notice, notice.id);
+        }
       },
       async upload(p, file, closureReport) {
         if (file.size > 10 * 1024 * 1024) { notify(`${file.name} is larger than 10 MB. Make it smaller, or share a link instead.`, 'problem'); return null; }

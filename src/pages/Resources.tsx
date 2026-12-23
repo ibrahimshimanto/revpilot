@@ -27,12 +27,12 @@ export function Resources() {
   const staff = people.filter(p => p.status !== 'removed');
   const over = clashes(staff, bookings, timeOff, today, 8);
   const tabs: { id: Tab; count?: number }[] = [{ id: 'Team', ...(over.length > 0 && { count: new Set(over.map(c => c.person.id)).size }) }, { id: 'Requests', count: requests.length }, ...(planner ? [{ id: 'Time off' as Tab, count: offAsks.length }] : []), { id: 'Workload' }];
-  const panel = book !== null ? <BookingPanel projectId={book || undefined} personId={personId || undefined} onClose={() => set('book', '')} /> : adding ? <TimeOffPanel onClose={() => setAdding(false)} /> : null;
+  const panel = book !== null ? <BookingPanel projectId={book && book !== 'new' ? book : undefined} personId={personId || undefined} onClose={() => set('book', '')} /> : adding ? <TimeOffPanel onClose={() => setAdding(false)} /> : null;
 
   return (
     <div className={`surface ${panel ? 'with-panel' : ''}`}><div className="page" style={{ gap: 20, paddingTop: 32 }}>
       <div className="between wrap"><h1>Resources</h1>
-        <div className="row">{planner && tab === 'Time off' && <button className="btn" onClick={() => setAdding(true)}>Add time off</button>}<button className="btn primary" onClick={() => set('book', '')}><Icon name="plus" size={16} />{planner ? 'Book a person' : 'Ask for a person'}</button></div></div>
+        <div className="row">{planner && tab === 'Time off' && <button className="btn" onClick={() => setAdding(true)}>Add time off</button>}<button className="btn primary" onClick={() => set('book', 'new')}><Icon name="plus" size={16} />{planner ? 'Book a person' : 'Ask for a person'}</button></div></div>
       <Tabs label="Resources" value={tab} onChange={t => set('tab', t === 'Team' ? '' : t)} items={tabs} />
       {tab === 'Team' && <TeamGrid focus={personId} />}
       {tab === 'Requests' && <Requests list={requests} />}
