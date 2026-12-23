@@ -36,7 +36,8 @@ Roles add up: a person has a list of roles. The Owner includes every role.
   Nadia 10 and Daniel 3 (their own) with amounts; Admin (amounts hidden) and Resource manager 15 without amounts;
   Sami (team member) 2 without amounts.
 - The new projects table is `projects_v2`, because live already has `projects` (the old app's).
-- Sample sign-ins: farah, nadia, tanvir, leo, elena, sami, daniel, priya @studionorth.example (password kept outside Git).
+- Since 23 December the test database holds a copy of the live projects instead of the sample agency (see below).
+  The browser's sample data (demo mode) is unchanged.
 
 ## Test results (23 December 2026)
 
@@ -56,11 +57,19 @@ Roles add up: a person has a list of roles. The Owner includes every role.
 - Checks: 54 unit tests (12 new), 9 browser checks with sample data (no accessibility problems in light or dark mode, no sideways
   scroll on a phone), and 3 against the test database. Booking app redesign and Fleet tracker app in the test database have sample details.
 
+## Test database holds a copy of live (23 December 2026)
+
+- All sample and test entries were cleared, then the live projects were copied in, converted to the new format.
+  Live was only read, never changed. No client data is kept in this repository.
+- Sign-ins exist only for the agency's Owner and its project managers; the password is kept outside Git and no emails were sent.
+- Projects imported into the old app had no onboarding checklist, so they start with nothing left to tick.
+- The old app never stored invoice due dates, so no payment shows as late yet.
+- The browser test scripts that sign in as the sample agency's people no longer apply to the test database.
+
 ## Still open
 
 - The test database uses today's real date while the sample projects are dated 2027, so nothing shows as late there yet.
   The sample data in the browser keeps the 10 March 2027 story.
-- Test runs left a few extra projects ("DB test kiosk"), blockers and sign-ins in the test database. Removing them needs the Owner's OK.
 - Password reset emails come from Supabase's built-in email, which sends only a few an hour, and the reset link needs the
   preview address added under Supabase, Authentication, URL configuration.
 - Morning email is not sent: the Owner decides before release 8.
